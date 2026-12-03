@@ -25,5 +25,5 @@ l.qs.forEach((_,j)=>{sec.querySelector('#l'+i+'q'+j).addEventListener('input',()
 });
 function show(i){document.querySelectorAll('.lesson').forEach((s,k)=>s.classList.toggle('active',k===i));[...nav.children].forEach((b,k)=>b.classList.toggle('active',k===i));window.scrollTo({top:0,behavior:'smooth'});}
 function clearLesson(i){const sec=document.getElementById('lesson'+i);sec.querySelectorAll('input').forEach(x=>x.value='');sec.querySelector('#p'+i).textContent='0 of 10 answers entered';}
-show(0);
+const requested=Math.max(0,Math.min(6,(Number(new URLSearchParams(location.search).get('lesson'))||2)-2));show(requested);
 </script></body></html>
